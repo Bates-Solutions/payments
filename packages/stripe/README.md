@@ -385,6 +385,8 @@ The differences are only where the underlying platform forces them:
 
 We welcome contributions! Please see our [Contributing Guide](./CONTRIBUTING.md) for details.
 
+Made by [Bates Solutions](https://bates-solutions.com/?utm_source=jsr&utm_medium=readme&utm_campaign=stripe).
+
 ## License
 
 MIT - see [LICENSE](./LICENSE) for details.

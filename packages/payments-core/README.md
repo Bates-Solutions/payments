@@ -45,6 +45,8 @@ if (!timingSafeEqual(signatureFromHeader, expected)) {
 
 See the [guides](./docs/guides/README.md) and the [API reference](https://bates-solutions.github.io/payments/payments-core/).
 
+Made by [Bates Solutions](https://bates-solutions.com/?utm_source=jsr&utm_medium=readme&utm_campaign=payments-core).
+
 ## License
 
 MIT
