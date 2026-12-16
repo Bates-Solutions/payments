@@ -68,6 +68,21 @@ for (let attempt = 1; ; attempt++) {
 
 The Square SDK already retries 408, 429 and 5xx responses (twice, with backoff) before the wrapper sees them, so those errors have usually been retried already. It does not retry network failures or timeouts.
 
+## Timeouts
+
+By default the SDK waits 60 seconds for each request and retries twice, so one call can take several minutes. A caller with a deadline, such as a function with a 30-second timeout, should set both on the client:
+
+```typescript
+const client = createSquareClient({
+  accessToken,
+  environment: 'production',
+  timeoutInSeconds: 3, // abort a request still unanswered after 3 s
+  maxRetries: 0, // no SDK retries: the caller retries on its own terms
+});
+```
+
+A request that outlasts `timeoutInSeconds` is aborted and throws a `SquareNetworkError` with code `TIMEOUT`. Each try gets its own limit, so with retries on a call can take up to `(maxRetries + 1) * timeoutInSeconds`, plus the backoff between tries. A timed-out update may still have reached Square: retry it with the same `idempotencyKey`, or read the object back before changing it again.
+
 ## Declines
 
 A declined card is a `SquarePaymentError`, which `isRetryableSquareError`
