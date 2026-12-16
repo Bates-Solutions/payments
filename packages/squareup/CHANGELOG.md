@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.3.0](https://github.com/Bates-Solutions/payments/compare/squareup-v3.2.0...squareup-v3.3.0) (2026-12-16)
+
+
+### Features
+
+* **squareup:** add timeoutInSeconds and maxRetries to the client config ([d8c9dde](https://github.com/Bates-Solutions/payments/commit/d8c9dde93f07b2969db85b42491668e6d4be4c41))
+* **squareup:** add timeoutInSeconds and maxRetries to the client config ([14b3008](https://github.com/Bates-Solutions/payments/commit/14b3008008b08f3606fef26d30b677a2527140e0))
+
+
+### Bug Fixes
+
+* **squareup:** reject a timeoutInSeconds too long for a Node timer ([df2674f](https://github.com/Bates-Solutions/payments/commit/df2674f5e576f77c4e9c67abed41c8e19fd0407f))
+
 ## [3.2.0](https://github.com/Bates-Solutions/payments/compare/squareup-v3.1.0...squareup-v3.2.0) (2026-11-23)
 
 
