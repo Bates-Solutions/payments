@@ -141,3 +141,5 @@ try {
 | `environment`     | `'sandbox' \| 'production'` | No       | API environment (default: `'sandbox'`) |
 | `locationId`      | `string`                    | No       | Default location ID for operations that require one |
 | `defaultCurrency` | `string`                    | No       | Default currency code (default: `'USD'`) |
+| `timeoutInSeconds` | `number`                   | No       | Seconds to wait for each request before aborting it (default: `60`) |
+| `maxRetries`      | `number`                    | No       | Retries of a 408, 429 or 5xx response (default: `2`) |

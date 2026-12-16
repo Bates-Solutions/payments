@@ -44,7 +44,32 @@ export interface SquareClientConfig {
    * @default 'USD'
    */
   defaultCurrency?: string;
+
+  /**
+   * How long to wait for each Square request, in seconds. A request still
+   * unanswered is aborted and throws a `SquareNetworkError` with code
+   * `TIMEOUT`. It covers waiting for the response to start, not reading its
+   * body. Each retry gets its own limit, and the backoff between retries can
+   * reach 60 s, so set `maxRetries: 0` too for a hard deadline. At most
+   * 2147483 (about 24.8 days): Node fires a longer timer at once.
+   * @default 60 (the Square SDK's default)
+   */
+  timeoutInSeconds?: number;
+
+  /**
+   * How many times a request that got a 408, 429 or 5xx response is retried,
+   * with backoff, before the error is thrown. `0` turns retries off, for a
+   * caller with a deadline or its own retry policy.
+   * @default 2 (the Square SDK's default)
+   */
+  maxRetries?: number;
 }
+
+/**
+ * The longest `timeoutInSeconds`, about 24.8 days. Timers longer than
+ * 2^31 - 1 ms fire after 1 ms, which would time out every request.
+ */
+const MAX_TIMEOUT_IN_SECONDS = 2_147_483;
 
 /**
  * Main Square client wrapper
@@ -67,7 +92,9 @@ export interface SquareClientConfig {
  */
 export class SquareClient {
   private readonly client: SdkClient;
-  private readonly config: Required<Omit<SquareClientConfig, 'locationId'>> & {
+  private readonly config: Required<
+    Omit<SquareClientConfig, 'locationId' | 'timeoutInSeconds' | 'maxRetries'>
+  > & {
     locationId?: string;
   };
 
@@ -101,6 +128,23 @@ export class SquareClient {
       );
     }
 
+    const { timeoutInSeconds, maxRetries } = config;
+    if (
+      timeoutInSeconds !== undefined &&
+      !(timeoutInSeconds > 0 && timeoutInSeconds <= MAX_TIMEOUT_IN_SECONDS)
+    ) {
+      throw new SquareValidationError(
+        `timeoutInSeconds must be more than 0 and at most ${String(MAX_TIMEOUT_IN_SECONDS)} seconds, got ${String(timeoutInSeconds)}.`,
+        'timeoutInSeconds'
+      );
+    }
+    if (maxRetries !== undefined && !(Number.isInteger(maxRetries) && maxRetries >= 0)) {
+      throw new SquareValidationError(
+        `maxRetries must be a whole number, 0 or more, got ${String(maxRetries)}.`,
+        'maxRetries'
+      );
+    }
+
     this.config = {
       accessToken: config.accessToken,
       environment: config.environment ?? 'sandbox',
@@ -114,6 +158,9 @@ export class SquareClient {
         this.config.environment === 'production'
           ? SdkEnvironment.Production
           : SdkEnvironment.Sandbox,
+      // Left out when unset, so the SDK's own defaults apply.
+      ...(timeoutInSeconds !== undefined && { timeoutInSeconds }),
+      ...(maxRetries !== undefined && { maxRetries }),
     });
 
     // `defaultCurrency` (validated above) drives every money-carrying service's

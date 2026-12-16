@@ -27,6 +27,12 @@ const square = createSquareClient({
 
   // Optional: default currency code (default: 'USD')
   defaultCurrency: 'USD',
+
+  // Optional: seconds to wait for each request before aborting it (default: 60)
+  timeoutInSeconds: 10,
+
+  // Optional: retries of a 408, 429 or 5xx response (default: 2)
+  maxRetries: 2,
 });
 ```
 
@@ -36,6 +42,8 @@ const square = createSquareClient({
 | `environment`     | `'sandbox' \| 'production'` | No       | `'sandbox'` | API environment |
 | `locationId`      | `string`                    | No       | -           | Default location ID for operations that require one |
 | `defaultCurrency` | `string`                    | No       | `'USD'`     | Default currency code applied to every money-carrying call when you don't pass `currency` explicitly (e.g. `'CAD'`) |
+| `timeoutInSeconds` | `number`                   | No       | `60`        | Seconds to wait for each request; a request still waiting is aborted and throws `SquareNetworkError` (`TIMEOUT`). See [Timeouts](../guides/core/errors.md#timeouts) |
+| `maxRetries`      | `number`                    | No       | `2`         | Retries of a 408, 429 or 5xx response, with backoff; `0` turns them off |
 
 > **Non-USD merchants:** set `defaultCurrency` once on the client and every service
 > (payments, invoices, catalog, subscriptions, gift cards, orders) uses it as the
