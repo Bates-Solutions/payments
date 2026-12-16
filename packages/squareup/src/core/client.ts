@@ -48,8 +48,9 @@ export interface SquareClientConfig {
   /**
    * How long to wait for each Square request, in seconds. A request still
    * unanswered is aborted and throws a `SquareNetworkError` with code
-   * `TIMEOUT`. Each retry gets its own limit, so a call can take up to
-   * `(maxRetries + 1) * timeoutInSeconds` plus the backoff between tries.
+   * `TIMEOUT`. It covers waiting for the response to start, not reading its
+   * body. Each retry gets its own limit, and the backoff between retries can
+   * reach 60 s, so set `maxRetries: 0` too for a hard deadline.
    * @default 60 (the Square SDK's default)
    */
   timeoutInSeconds?: number;

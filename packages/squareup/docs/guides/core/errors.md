@@ -81,7 +81,7 @@ const client = createSquareClient({
 });
 ```
 
-A request that outlasts `timeoutInSeconds` is aborted and throws a `SquareNetworkError` with code `TIMEOUT`. Each try gets its own limit, so with retries on a call can take up to `(maxRetries + 1) * timeoutInSeconds`, plus the backoff between tries. A timed-out update may still have reached Square: retry it with the same `idempotencyKey`, or read the object back before changing it again.
+A request that outlasts `timeoutInSeconds` is aborted and throws a `SquareNetworkError` with code `TIMEOUT`; a timeout ends the call, it is not retried. The limit covers waiting for Square to start answering, not reading the body once it has. Each try gets its own limit, and the backoff between tries can be up to 60 s when Square sends `Retry-After`, so with retries on a call can take well over `(maxRetries + 1) * timeoutInSeconds`. For a hard deadline set `maxRetries: 0`. A timed-out update may still have reached Square: retry it with the same `idempotencyKey`, or read the object back before changing it again.
 
 ## Declines
 
