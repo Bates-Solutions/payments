@@ -67,7 +67,7 @@ describe('SquareClient request limits', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   }, 5000);
 
-  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])(
+  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY, 2_147_484, Number.MAX_SAFE_INTEGER])(
     'rejects timeoutInSeconds %s at construction',
     (timeoutInSeconds) => {
       expect(() => createSquareClient({ accessToken: 'test-token', timeoutInSeconds })).toThrow(

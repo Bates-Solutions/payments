@@ -50,7 +50,8 @@ export interface SquareClientConfig {
    * unanswered is aborted and throws a `SquareNetworkError` with code
    * `TIMEOUT`. It covers waiting for the response to start, not reading its
    * body. Each retry gets its own limit, and the backoff between retries can
-   * reach 60 s, so set `maxRetries: 0` too for a hard deadline.
+   * reach 60 s, so set `maxRetries: 0` too for a hard deadline. At most
+   * 2147483 (about 24.8 days): Node fires a longer timer at once.
    * @default 60 (the Square SDK's default)
    */
   timeoutInSeconds?: number;
@@ -63,6 +64,12 @@ export interface SquareClientConfig {
    */
   maxRetries?: number;
 }
+
+/**
+ * The longest `timeoutInSeconds`, about 24.8 days. Timers longer than
+ * 2^31 - 1 ms fire after 1 ms, which would time out every request.
+ */
+const MAX_TIMEOUT_IN_SECONDS = 2_147_483;
 
 /**
  * Main Square client wrapper
@@ -124,10 +131,10 @@ export class SquareClient {
     const { timeoutInSeconds, maxRetries } = config;
     if (
       timeoutInSeconds !== undefined &&
-      !(Number.isFinite(timeoutInSeconds) && timeoutInSeconds > 0)
+      !(timeoutInSeconds > 0 && timeoutInSeconds <= MAX_TIMEOUT_IN_SECONDS)
     ) {
       throw new SquareValidationError(
-        `timeoutInSeconds must be a positive number of seconds, got ${String(timeoutInSeconds)}.`,
+        `timeoutInSeconds must be more than 0 and at most ${String(MAX_TIMEOUT_IN_SECONDS)} seconds, got ${String(timeoutInSeconds)}.`,
         'timeoutInSeconds'
       );
     }
