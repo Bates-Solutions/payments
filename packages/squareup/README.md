@@ -35,7 +35,7 @@ Stop wrestling with Square's low-level APIs. **squareup** gives you a simplified
 
 | Dependency | Version |
 | ---------- | ------- |
-| Square SDK | `>=45.0.1 <47` (`square@45` or `square@46`) |
+| Square SDK | `>=45.0.1 <48` (`square@45`, `square@46` or `square@47`) |
 | Node.js    | 22+     |
 | TypeScript | 5.0+    |
 

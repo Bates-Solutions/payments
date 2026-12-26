@@ -77,10 +77,10 @@
     "node": ">=22"
   },
   "peerDependencies": {
-    "square": ">=45.0.1 <47"
+    "square": ">=45.0.1 <48"
   },
   "devDependencies": {
-    "square": "^46.1.0"
+    "square": "^47.0.0"
   },
   "dependencies": {
     "@bates-solutions/payments-core": "^0.2.0"
