@@ -65,7 +65,7 @@ serialization change lands.
 
 ### 3. Keep `square` in the supported range
 
-This wrapper's 2.x line supports `square` `>=45.0.1 <47` (1.x supported `>=43.2.1 <45`).
+This wrapper supports `square` `>=45.0.1 <48` (2.x and earlier 3.x releases supported `>=45.0.1 <47`, 1.x `>=43.2.1 <45`).
 Keep the `square` version you bundle or ship in a layer within that range. A
 pre-45 SDK in a layer sends the retired Inventory API shapes.
 
