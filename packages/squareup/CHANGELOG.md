@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.0](https://github.com/Bates-Solutions/payments/compare/squareup-v3.3.0...squareup-v3.4.0) (2026-12-28)
+
+
+### Features
+
+* **squareup:** support square 47 ([05ab25f](https://github.com/Bates-Solutions/payments/commit/05ab25f493bc2aba0f3516dc9b08d1e9396203dd))
+* **squareup:** support square 47 ([6f968cd](https://github.com/Bates-Solutions/payments/commit/6f968cd118e3ac818745163a018694ff62ee602b))
+
 ## [3.3.0](https://github.com/Bates-Solutions/payments/compare/squareup-v3.2.0...squareup-v3.3.0) (2026-12-16)
 
 
