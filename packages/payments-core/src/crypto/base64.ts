@@ -17,9 +17,10 @@ const PADDING = '='.charCodeAt(0);
  * the alphabet (whitespace included) skipped, decoding stops at the first `=`,
  * and leftover bits that don't make a whole byte are dropped.
  *
- * Like Node, it reads each UTF-16 code unit by its low byte, so a character
- * above U+00FF counts as whatever Latin-1 character shares that byte (it may be
- * a digit or `=`). Real HTTP header values are Latin-1, where this never comes up.
+ * It reads each UTF-16 code unit by its low byte, so a character above U+00FF
+ * counts as whatever Latin-1 character shares that byte (it may be a digit or
+ * `=`). Node did the same until 22.24, which skips such characters instead.
+ * Real HTTP header values are Latin-1, where this never comes up.
  *
  * That leniency is deliberate: it lets a WebCrypto signature check accept
  * exactly the inputs a `node:crypto` one that decodes with `Buffer` accepts.

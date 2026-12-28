@@ -46,8 +46,20 @@ describe('fromBase64', () => {
     expect(fromBase64('!!!')).toEqual(new Uint8Array(0));
   });
 
+  // Node reads each UTF-16 code unit by its low byte: U+0141 counts as 'A',
+  // and the high surrogate of an emoji (0xD83D) as '='. Node 22.24 skips such
+  // code units instead, so these expectations are fixed rather than taken from
+  // Buffer, which now disagrees between Node versions.
+  it('reads a code unit above U+00FF by its low byte', () => {
+    expect(hex(fromBase64('\u0141\u0141\u0141\u0141'))).toBe('000000');
+    expect(fromBase64('Zm9v\u{1F600}YmFy')).toEqual(fromBase64('Zm9v'));
+    expect(fromBase64('Zm9v\u0141')).toEqual(fromBase64('Zm9vA'));
+  });
+
   // The point of the leniency: decode exactly what Node's Buffer decodes, so a
-  // WebCrypto check agrees with a node:crypto one. Tests only use Buffer.
+  // WebCrypto check agrees with a node:crypto one. Every Node version agrees on
+  // Latin-1 text, which is all an HTTP header can carry, so the comparison
+  // stays within U+0000 to U+00FF.
   describe('matches Buffer.from(text, "base64")', () => {
     let seed = 42;
     const random = () => {
@@ -70,16 +82,11 @@ describe('fromBase64', () => {
       }
     });
 
-    // Node reads each UTF-16 code unit by its low byte: U+0141 counts as 'A',
-    // and the high surrogate of an emoji (0xD83D) as '='.
-    it('on any UTF-16 code unit, including those above U+00FF and surrogates', () => {
-      agree('ŁŁŁŁ');
-      agree('Zm9v😀YmFy');
+    it('on any Latin-1 code unit', () => {
       for (let n = 0; n < 3000; n++) {
         let text = '';
         const length = Math.floor(random() * 300);
-        for (let i = 0; i < length; i++)
-          text += String.fromCharCode(Math.floor(random() * 0x10000));
+        for (let i = 0; i < length; i++) text += String.fromCharCode(Math.floor(random() * 0x100));
         agree(text);
       }
     });
